@@ -1,10 +1,12 @@
 'use client'
 
 import { useEffect, useCallback } from 'react'
-import type { SessionStatus } from '@/hooks/useRealtimeSession'
+import type { SessionStatus } from '@/hooks/useRealtimeSessionCore'
 
 interface VoiceControlProps {
-  status: SessionStatus
+  status: string           // combined status
+  excalidrawStatus: SessionStatus
+  tldrawStatus: SessionStatus
   mode: 'ptt' | 'vad'
   onModeChange: (mode: 'ptt' | 'vad') => void
   onConnect: () => void
@@ -14,7 +16,7 @@ interface VoiceControlProps {
   onReconnect: () => void
 }
 
-const STATUS_LABELS: Record<SessionStatus, string> = {
+const STATUS_LABELS: Record<string, string> = {
   idle: 'Click mic to start',
   connecting: 'Connecting...',
   listening: 'Listening',
@@ -23,8 +25,19 @@ const STATUS_LABELS: Record<SessionStatus, string> = {
   error: 'Connection lost',
 }
 
+const STATUS_DOT: Record<SessionStatus, string> = {
+  idle: 'bg-gray-300',
+  connecting: 'bg-amber-400 animate-pulse',
+  listening: 'bg-green-500',
+  thinking: 'bg-amber-400 animate-pulse',
+  speaking: 'bg-blue-500',
+  error: 'bg-red-500',
+}
+
 export function VoiceControl({
   status,
+  excalidrawStatus,
+  tldrawStatus,
   mode,
   onModeChange,
   onConnect,
@@ -33,14 +46,11 @@ export function VoiceControl({
   onStopListening,
   onReconnect,
 }: VoiceControlProps) {
-  // Backtick PTT — avoids conflict with Excalidraw's spacebar pan
+  // Backtick PTT
   useEffect(() => {
     if (mode !== 'ptt') return
     const down = (e: KeyboardEvent) => {
-      if (e.code === 'Backquote' && !e.repeat) {
-        e.preventDefault()
-        onStartListening()
-      }
+      if (e.code === 'Backquote' && !e.repeat) { e.preventDefault(); onStartListening() }
     }
     const up = (e: KeyboardEvent) => {
       if (e.code === 'Backquote') onStopListening()
@@ -56,7 +66,7 @@ export function VoiceControl({
   const handleMicClick = useCallback(() => {
     if (status === 'idle') { onConnect(); return }
     if (status === 'error') { onReconnect(); return }
-    if (mode === 'ptt') return // PTT handled by keyboard
+    if (mode === 'ptt') return
   }, [status, mode, onConnect, onReconnect])
 
   const micColor = {
@@ -66,7 +76,7 @@ export function VoiceControl({
     thinking: 'text-amber-400',
     speaking: 'text-blue-500',
     error: 'text-red-500',
-  }[status]
+  }[status] ?? 'text-gray-400'
 
   const ringColor = {
     idle: '',
@@ -75,11 +85,13 @@ export function VoiceControl({
     thinking: '',
     speaking: 'ring-4 ring-blue-400 ring-offset-2',
     error: '',
-  }[status]
+  }[status] ?? ''
+
+  const isActive = ['listening', 'thinking', 'speaking', 'connecting'].includes(status)
 
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
-      <div className="flex items-center gap-3 bg-white/90 backdrop-blur-md shadow-lg rounded-full px-5 py-3 border border-gray-200">
+    <div className="flex-shrink-0 border-t border-gray-200 bg-white/95 backdrop-blur-sm px-4 py-2">
+      <div className="flex items-center justify-center gap-3">
 
         {/* Mic button */}
         <button
@@ -87,7 +99,7 @@ export function VoiceControl({
           onMouseDown={mode === 'ptt' ? onStartListening : undefined}
           onMouseUp={mode === 'ptt' ? onStopListening : undefined}
           className={`rounded-full p-2 transition-all ${micColor} ${ringColor} focus:outline-none`}
-          title={mode === 'ptt' ? 'Hold to talk (or hold Space)' : STATUS_LABELS[status]}
+          title={mode === 'ptt' ? 'Hold to talk (or hold `)' : STATUS_LABELS[status]}
         >
           <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
@@ -97,8 +109,20 @@ export function VoiceControl({
 
         {/* Status label */}
         <span className="text-xs text-gray-500 min-w-[80px] text-center select-none">
-          {STATUS_LABELS[status]}
+          {STATUS_LABELS[status] ?? status}
         </span>
+
+        {/* Per-session status dots */}
+        <div className="flex items-center gap-2 text-[10px] text-gray-400">
+          <span className="flex items-center gap-1">
+            <span className={`w-1.5 h-1.5 rounded-full inline-block ${STATUS_DOT[excalidrawStatus]}`} />
+            Excalidraw
+          </span>
+          <span className="flex items-center gap-1">
+            <span className={`w-1.5 h-1.5 rounded-full inline-block ${STATUS_DOT[tldrawStatus]}`} />
+            tldraw
+          </span>
+        </div>
 
         {/* Divider */}
         <div className="w-px h-5 bg-gray-200" />
@@ -119,14 +143,14 @@ export function VoiceControl({
           </button>
         </div>
 
-        {/* Stop button — visible whenever a session is active */}
-        {(status === 'listening' || status === 'thinking' || status === 'speaking' || status === 'connecting') && (
+        {/* Stop button */}
+        {isActive && (
           <>
             <div className="w-px h-5 bg-gray-200" />
             <button
               onClick={onDisconnect}
               className="flex items-center gap-1 px-2 py-1 rounded-full text-xs text-red-500 hover:bg-red-50 hover:text-red-700 transition-colors font-medium"
-              title="Stop session"
+              title="Stop both sessions"
             >
               <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                 <rect x="6" y="6" width="12" height="12" rx="1" />
@@ -136,7 +160,7 @@ export function VoiceControl({
           </>
         )}
 
-        {/* Error reconnect button */}
+        {/* Error reconnect */}
         {status === 'error' && (
           <button
             onClick={onReconnect}
@@ -148,9 +172,9 @@ export function VoiceControl({
       </div>
 
       {/* PTT hint */}
-      {mode === 'ptt' && status === 'listening' && (
-        <p className="text-center text-xs text-gray-400 mt-2">
-          Hold <kbd className="bg-gray-100 px-1 rounded border border-gray-300">`</kbd> to speak
+      {mode === 'ptt' && isActive && (
+        <p className="text-center text-xs text-gray-400 mt-1">
+          Hold <kbd className="bg-gray-100 px-1 rounded border border-gray-300">`</kbd> to speak to both canvases
         </p>
       )}
     </div>
