@@ -1,0 +1,60 @@
+<h2>Architecture Overview</h2>
+<p class="subtitle">Section 1 of 4 — does this data flow make sense?</p>
+
+<div style="font-family: monospace; font-size: 13px; line-height: 1.8; background: #0d1117; color: #e6edf3; border-radius: 10px; padding: 28px 36px; margin: 16px 0; overflow-x: auto;">
+<pre style="margin:0; color: inherit;">
+┌─────────────────────────────────────────────────────────────────┐
+│                        BROWSER (client)                         │
+│                                                                 │
+│  ┌──────────────────────┐    ┌──────────────────────────────┐  │
+│  │   Excalidraw Canvas  │◄───│    useRealtimeSession hook   │  │
+│  │  (excalidrawAPI ref) │    │  • WebRTC peer connection    │  │
+│  └──────────────────────┘    │  • Audio stream (mic/speaker)│  │
+│                              │  • Tool call handler         │  │
+│  ┌──────────────────────┐    │  • PTT / VAD mode toggle     │  │
+│  │   VoiceControl UI    │───►│                              │  │
+│  │  • Mic button / PTT  │    └────────────┬─────────────────┘  │
+│  │  • Mode toggle       │                 │  WebRTC             │
+│  │  • Status indicator  │                 │  (audio + data)     │
+│  └──────────────────────┘                 │                     │
+│                                           │                     │
+│  ┌──────────────────────┐                 │                     │
+│  │  Toolbar / Actions   │                 │                     │
+│  │  • Save .excalidraw  │                 │                     │
+│  │  • Load file         │                 │                     │
+│  │  • Clear canvas      │                 │                     │
+│  └──────────────────────┘                 │                     │
+└───────────────────────────────────────────┼─────────────────────┘
+                                            │
+              ┌─────────────────────────────┼──────────────────────┐
+              │         VERCEL (server)     │                      │
+              │                            │                      │
+              │  ┌──────────────────────┐  │                      │
+              │  │  /api/session        │  │                      │
+              │  │  POST → OpenAI       │──┘  (ephemeral token)   │
+              │  │  Returns: { token }  │       one HTTP call      │
+              │  └──────────────────────┘                         │
+              └──────────────────────────────────────────────────┘
+                                            │
+              ┌─────────────────────────────▼──────────────────────┐
+              │            OPENAI REALTIME API                      │
+              │   gpt-realtime-1.5 (WebRTC, audio I/O, tools)      │
+              │                                                      │
+              │  Configured with:                                    │
+              │  • System prompt (diagram assistant persona)         │
+              │  • 6 tool definitions (create/update/delete/etc.)    │
+              │  • VAD settings                                      │
+              └──────────────────────────────────────────────────────┘
+</pre>
+</div>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+  <div style="background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.25); border-radius: 8px; padding: 16px;">
+    <div class="label" style="color: #58a6ff;">Key insight</div>
+    <p style="margin: 8px 0 0; font-size: 13px; color: #8b949e;">Audio travels <strong style="color:#e6edf3;">directly</strong> browser→OpenAI via WebRTC. The Vercel function only issues the token — it never sees audio or tool calls.</p>
+  </div>
+  <div style="background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.25); border-radius: 8px; padding: 16px;">
+    <div class="label" style="color: #3fb950;">Tool execution</div>
+    <p style="margin: 8px 0 0; font-size: 13px; color: #8b949e;">When OpenAI calls a tool (e.g. <code>create_elements</code>), the client receives the call, runs it against <code>excalidrawAPI</code>, and sends the result back over the data channel.</p>
+  </div>
+</div>

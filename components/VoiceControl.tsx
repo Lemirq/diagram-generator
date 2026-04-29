@@ -8,6 +8,7 @@ interface VoiceControlProps {
   mode: 'ptt' | 'vad'
   onModeChange: (mode: 'ptt' | 'vad') => void
   onConnect: () => void
+  onDisconnect: () => void
   onStartListening: () => void
   onStopListening: () => void
   onReconnect: () => void
@@ -27,21 +28,22 @@ export function VoiceControl({
   mode,
   onModeChange,
   onConnect,
+  onDisconnect,
   onStartListening,
   onStopListening,
   onReconnect,
 }: VoiceControlProps) {
-  // Spacebar PTT
+  // Backtick PTT — avoids conflict with Excalidraw's spacebar pan
   useEffect(() => {
     if (mode !== 'ptt') return
     const down = (e: KeyboardEvent) => {
-      if (e.code === 'Space' && e.target === document.body) {
+      if (e.code === 'Backquote' && !e.repeat) {
         e.preventDefault()
         onStartListening()
       }
     }
     const up = (e: KeyboardEvent) => {
-      if (e.code === 'Space') onStopListening()
+      if (e.code === 'Backquote') onStopListening()
     }
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
@@ -117,6 +119,23 @@ export function VoiceControl({
           </button>
         </div>
 
+        {/* Stop button — visible whenever a session is active */}
+        {(status === 'listening' || status === 'thinking' || status === 'speaking' || status === 'connecting') && (
+          <>
+            <div className="w-px h-5 bg-gray-200" />
+            <button
+              onClick={onDisconnect}
+              className="flex items-center gap-1 px-2 py-1 rounded-full text-xs text-red-500 hover:bg-red-50 hover:text-red-700 transition-colors font-medium"
+              title="Stop session"
+            >
+              <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <rect x="6" y="6" width="12" height="12" rx="1" />
+              </svg>
+              Stop
+            </button>
+          </>
+        )}
+
         {/* Error reconnect button */}
         {status === 'error' && (
           <button
@@ -131,7 +150,7 @@ export function VoiceControl({
       {/* PTT hint */}
       {mode === 'ptt' && status === 'listening' && (
         <p className="text-center text-xs text-gray-400 mt-2">
-          Hold <kbd className="bg-gray-100 px-1 rounded border border-gray-300">Space</kbd> to speak
+          Hold <kbd className="bg-gray-100 px-1 rounded border border-gray-300">`</kbd> to speak
         </p>
       )}
     </div>

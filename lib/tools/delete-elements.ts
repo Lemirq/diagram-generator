@@ -1,5 +1,5 @@
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
-import { resolveId, isRegistered, getAllSemanticIds, unregisterElements } from '@/lib/excalidraw-helpers'
+import { resolveId, isRegistered, getAllSemanticIds, unregisterElements, arrowReferencesDeletedElements } from '@/lib/excalidraw-helpers'
 
 export async function deleteElements(
   args: { ids: string[] },
@@ -12,19 +12,11 @@ export async function deleteElements(
   }
 
   const excalidrawIds = new Set(args.ids.map(id => resolveId(id)!))
+  const semanticIds = new Set(args.ids)
 
   const elements = api.getSceneElements().filter(el => {
     if (excalidrawIds.has(el.id)) return false
-    // Also remove arrows bound to deleted elements
-    if (el.type === 'arrow') {
-      const arrow = el as any
-      if (
-        (arrow.startBinding && excalidrawIds.has(arrow.startBinding.elementId)) ||
-        (arrow.endBinding && excalidrawIds.has(arrow.endBinding.elementId))
-      ) {
-        return false
-      }
-    }
+    if (arrowReferencesDeletedElements(el, semanticIds, excalidrawIds)) return false
     return true
   })
 

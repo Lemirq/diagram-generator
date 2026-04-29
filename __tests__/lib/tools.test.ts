@@ -55,6 +55,23 @@ describe('createElements', () => {
     expect(calledWith.length).toBeGreaterThanOrEqual(2)
     expect(calledWith.some((e: any) => e.id === 'ex-uuid')).toBe(true)
   })
+
+  it('reports layout warnings when created elements overlap', async () => {
+    const api = makeApi()
+    const result = await createElements(
+      {
+        elements: [
+          { id: 'svc_a', type: 'rectangle', x: 0, y: 0, width: 160, height: 64 },
+          { id: 'svc_b', type: 'rectangle', x: 80, y: 20, width: 160, height: 64 },
+        ],
+      },
+      api
+    )
+
+    expect(result).toContain('Layout warning')
+    expect(result).toContain('svc_a')
+    expect(result).toContain('svc_b')
+  })
 })
 
 describe('updateElements', () => {
@@ -111,6 +128,22 @@ describe('deleteElements', () => {
     expect(remaining.find((e: any) => e.id === 'uuid-svc-a')).toBeUndefined()
     expect(remaining.find((e: any) => e.id === 'uuid-arrow-1')).toBeUndefined()
     expect(result).toContain('Deleted')
+  })
+
+  it('removes arrows that track semantic bindings in customData', async () => {
+    const existing = [
+      { id: 'uuid-svc-a', type: 'rectangle', isDeleted: false },
+      {
+        id: 'uuid-arrow-2',
+        type: 'arrow',
+        isDeleted: false,
+        customData: { semanticStartBinding: 'svc_a', semanticEndBinding: 'svc_b' },
+      },
+    ]
+    const api = makeApi(existing)
+    await deleteElements({ ids: ['svc_a'] }, api)
+    const remaining = api.updateScene.mock.calls[0][0].elements
+    expect(remaining.find((e: any) => e.id === 'uuid-arrow-2')).toBeUndefined()
   })
 
   it('returns error for unknown IDs without modifying scene', async () => {

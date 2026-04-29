@@ -1,6 +1,6 @@
 # Voice Diagram Generator — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Build a Next.js app where users speak to build and modify a live Excalidraw canvas using OpenAI Realtime API (WebRTC).
 
@@ -17,7 +17,7 @@
 **Files:**
 - Create: `package.json`, `tsconfig.json`, `next.config.ts`, `vitest.config.ts`, `vitest.setup.ts`, `app/layout.tsx`, `app/globals.css`, `.env.local.example`
 
-- [ ] **Step 1: Scaffold Next.js project**
+- [x] **Step 1: Scaffold Next.js project**
 
 ```bash
 npx create-next-app@latest . --typescript --tailwind --app --no-src-dir --import-alias "@/*" --use-npm --yes
@@ -25,14 +25,14 @@ npx create-next-app@latest . --typescript --tailwind --app --no-src-dir --import
 
 Expected: project scaffolded, `npm run dev` works at http://localhost:3000
 
-- [ ] **Step 2: Install additional dependencies**
+- [x] **Step 2: Install additional dependencies**
 
 ```bash
 npm install @excalidraw/excalidraw @excalidraw/mermaid-to-excalidraw
 npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event
 ```
 
-- [ ] **Step 3: Configure Vitest**
+- [x] **Step 3: Configure Vitest**
 
 Create `vitest.config.ts`:
 ```typescript
@@ -58,7 +58,7 @@ Create `vitest.setup.ts`:
 import '@testing-library/jest-dom'
 ```
 
-- [ ] **Step 4: Add test scripts to package.json**
+- [x] **Step 4: Add test scripts to package.json**
 
 In `package.json` `"scripts"` section, add:
 ```json
@@ -66,7 +66,7 @@ In `package.json` `"scripts"` section, add:
 "test:watch": "vitest"
 ```
 
-- [ ] **Step 5: Configure Next.js for Excalidraw**
+- [x] **Step 5: Configure Next.js for Excalidraw**
 
 Excalidraw uses browser APIs unavailable in Node. Replace `next.config.ts` entirely:
 ```typescript
@@ -83,7 +83,7 @@ const nextConfig: NextConfig = {
 export default nextConfig
 ```
 
-- [ ] **Step 6: Update app/layout.tsx**
+- [x] **Step 6: Update app/layout.tsx**
 
 ```typescript
 import type { Metadata } from 'next'
@@ -103,7 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-- [ ] **Step 7: Create .env.local.example**
+- [x] **Step 7: Create .env.local.example**
 
 Create `.env.local.example`:
 ```
@@ -112,14 +112,14 @@ OPENAI_API_KEY=your_openai_api_key_here
 
 Also create `.env.local` with your actual key (already in `.gitignore`).
 
-- [ ] **Step 8: Verify tests run**
+- [x] **Step 8: Verify tests run**
 
 ```bash
 npm test
 ```
 Expected: "No test files found" or 0 tests, exit 0.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add -A
@@ -134,7 +134,7 @@ git commit -m "chore: bootstrap Next.js project with Excalidraw and Vitest"
 - Create: `app/api/session/route.ts`
 - Create: `__tests__/api/session.test.ts`
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 Create `__tests__/api/session.test.ts`:
 ```typescript
@@ -188,14 +188,14 @@ describe('POST /api/session', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to confirm failure**
+- [x] **Step 2: Run test to confirm failure**
 
 ```bash
 npm test -- __tests__/api/session.test.ts
 ```
 Expected: FAIL — "Cannot find module '../../app/api/session/route'"
 
-- [ ] **Step 3: Implement the route**
+- [x] **Step 3: Implement the route**
 
 Create `app/api/session/route.ts`:
 ```typescript
@@ -226,14 +226,14 @@ export async function POST() {
 }
 ```
 
-- [ ] **Step 4: Run tests — should pass**
+- [x] **Step 4: Run tests — should pass**
 
 ```bash
 npm test -- __tests__/api/session.test.ts
 ```
 Expected: PASS (2 tests)
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add app/api/session/route.ts __tests__/api/session.test.ts
@@ -250,7 +250,7 @@ git commit -m "feat: add ephemeral token API route"
 
 The ID registry is a module-level `Map<string, string>` (semanticId → excalidraw UUID). `buildSceneElements` wraps `convertToExcalidrawElements`, assigns explicit UUIDs, and registers the mappings.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 Create `__tests__/lib/excalidraw-helpers.test.ts`:
 ```typescript
@@ -360,14 +360,14 @@ describe('buildSceneElements', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to confirm failure**
+- [x] **Step 2: Run test to confirm failure**
 
 ```bash
 npm test -- __tests__/lib/excalidraw-helpers.test.ts
 ```
 Expected: FAIL — "Cannot find module '../../lib/excalidraw-helpers'"
 
-- [ ] **Step 3: Implement lib/excalidraw-helpers.ts**
+- [x] **Step 3: Implement lib/excalidraw-helpers.ts**
 
 Create `lib/excalidraw-helpers.ts`:
 ```typescript
@@ -481,14 +481,14 @@ export function buildSceneElements(skeletons: ElementSkeleton[]): ReturnType<typ
 }
 ```
 
-- [ ] **Step 4: Run tests — should pass**
+- [x] **Step 4: Run tests — should pass**
 
 ```bash
 npm test -- __tests__/lib/excalidraw-helpers.test.ts
 ```
 Expected: PASS (9 tests)
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/excalidraw-helpers.ts __tests__/lib/excalidraw-helpers.test.ts
@@ -503,7 +503,7 @@ git commit -m "feat: add semantic ID registry and excalidraw helpers"
 - Create: `lib/system-prompt.ts`
 - Create: `__tests__/lib/system-prompt.test.ts`
 
-- [ ] **Step 1: Write failing test**
+- [x] **Step 1: Write failing test**
 
 Create `__tests__/lib/system-prompt.test.ts`:
 ```typescript
@@ -524,14 +524,14 @@ describe('SYSTEM_PROMPT', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to confirm failure**
+- [x] **Step 2: Run test to confirm failure**
 
 ```bash
 npm test -- __tests__/lib/system-prompt.test.ts
 ```
 Expected: FAIL
 
-- [ ] **Step 3: Implement lib/system-prompt.ts**
+- [x] **Step 3: Implement lib/system-prompt.ts**
 
 Create `lib/system-prompt.ts`:
 ```typescript
@@ -600,14 +600,14 @@ If the user's request is ambiguous (e.g., "draw a flowchart"), ask one focused q
 Do not ask multiple questions at once.`
 ```
 
-- [ ] **Step 4: Run tests — should pass**
+- [x] **Step 4: Run tests — should pass**
 
 ```bash
 npm test -- __tests__/lib/system-prompt.test.ts
 ```
 Expected: PASS (2 tests)
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/system-prompt.ts __tests__/lib/system-prompt.test.ts
@@ -630,7 +630,7 @@ git commit -m "feat: add AI system prompt with diagram design principles"
 
 All tool functions take the Excalidraw API as a parameter and return a `Promise<string>` (the result sent back to the model).
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 Create `__tests__/lib/tools.test.ts`:
 ```typescript
@@ -807,14 +807,14 @@ describe('addFromMermaid', () => {
 })
 ```
 
-- [ ] **Step 2: Run tests to confirm failure**
+- [x] **Step 2: Run tests to confirm failure**
 
 ```bash
 npm test -- __tests__/lib/tools.test.ts
 ```
 Expected: FAIL — multiple "Cannot find module" errors
 
-- [ ] **Step 3: Implement lib/tools/create-elements.ts**
+- [x] **Step 3: Implement lib/tools/create-elements.ts**
 
 Create `lib/tools/create-elements.ts`:
 ```typescript
@@ -834,7 +834,7 @@ export async function createElements(
 }
 ```
 
-- [ ] **Step 4: Implement lib/tools/update-elements.ts**
+- [x] **Step 4: Implement lib/tools/update-elements.ts**
 
 Create `lib/tools/update-elements.ts`:
 ```typescript
@@ -877,7 +877,7 @@ export async function updateElements(
 }
 ```
 
-- [ ] **Step 5: Implement lib/tools/delete-elements.ts**
+- [x] **Step 5: Implement lib/tools/delete-elements.ts**
 
 Create `lib/tools/delete-elements.ts`:
 ```typescript
@@ -917,7 +917,7 @@ export async function deleteElements(
 }
 ```
 
-- [ ] **Step 6: Implement lib/tools/get-scene-summary.ts**
+- [x] **Step 6: Implement lib/tools/get-scene-summary.ts**
 
 Create `lib/tools/get-scene-summary.ts`:
 ```typescript
@@ -954,7 +954,7 @@ export async function getSceneSummary(
 }
 ```
 
-- [ ] **Step 7: Implement lib/tools/clear-canvas.ts**
+- [x] **Step 7: Implement lib/tools/clear-canvas.ts**
 
 Create `lib/tools/clear-canvas.ts`:
 ```typescript
@@ -971,7 +971,7 @@ export async function clearCanvas(
 }
 ```
 
-- [ ] **Step 8: Implement lib/tools/add-from-mermaid.ts**
+- [x] **Step 8: Implement lib/tools/add-from-mermaid.ts**
 
 Create `lib/tools/add-from-mermaid.ts`:
 ```typescript
@@ -991,7 +991,7 @@ export async function addFromMermaid(
 }
 ```
 
-- [ ] **Step 9: Implement lib/tools/index.ts (tool registry + JSON schemas)**
+- [x] **Step 9: Implement lib/tools/index.ts (tool registry + JSON schemas)**
 
 Create `lib/tools/index.ts`:
 ```typescript
@@ -1148,14 +1148,14 @@ export const TOOL_DEFINITIONS = [
 ]
 ```
 
-- [ ] **Step 10: Run all tool tests — should pass**
+- [x] **Step 10: Run all tool tests — should pass**
 
 ```bash
 npm test -- __tests__/lib/tools.test.ts
 ```
 Expected: PASS (all tests)
 
-- [ ] **Step 11: Commit**
+- [x] **Step 11: Commit**
 
 ```bash
 git add lib/tools/ __tests__/lib/tools.test.ts
@@ -1171,7 +1171,7 @@ git commit -m "feat: implement all 6 diagram tools with test coverage"
 
 This component wraps `@excalidraw/excalidraw` with dynamic import (no SSR) and calls `onApiReady` once the Excalidraw API is available. The parent holds the API in state (not a ref) so downstream hooks re-render with the real value.
 
-- [ ] **Step 1: Create components/DiagramCanvas.tsx**
+- [x] **Step 1: Create components/DiagramCanvas.tsx**
 
 ```typescript
 'use client'
@@ -1214,14 +1214,14 @@ export function DiagramCanvas({ onApiReady }: DiagramCanvasProps) {
 }
 ```
 
-- [ ] **Step 2: Verify no TypeScript errors**
+- [x] **Step 2: Verify no TypeScript errors**
 
 ```bash
 npx tsc --noEmit
 ```
 Expected: exits 0 (or only known excalidraw type warnings)
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add components/DiagramCanvas.tsx
@@ -1238,7 +1238,7 @@ git commit -m "feat: add DiagramCanvas component with dynamic Excalidraw import"
 
 This hook manages the entire WebRTC lifecycle, tool dispatch, PTT/VAD modes, and reconnection logic.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 Create `__tests__/hooks/useRealtimeSession.test.ts`:
 ```typescript
@@ -1321,14 +1321,14 @@ describe('useRealtimeSession', () => {
 })
 ```
 
-- [ ] **Step 2: Run test to confirm failure**
+- [x] **Step 2: Run test to confirm failure**
 
 ```bash
 npm test -- __tests__/hooks/useRealtimeSession.test.ts
 ```
 Expected: FAIL — "Cannot find module '../../hooks/useRealtimeSession'"
 
-- [ ] **Step 3: Implement hooks/useRealtimeSession.ts**
+- [x] **Step 3: Implement hooks/useRealtimeSession.ts**
 
 Create `hooks/useRealtimeSession.ts`:
 ```typescript
@@ -1529,14 +1529,14 @@ export function useRealtimeSession({
 }
 ```
 
-- [ ] **Step 4: Run tests — should pass**
+- [x] **Step 4: Run tests — should pass**
 
 ```bash
 npm test -- __tests__/hooks/useRealtimeSession.test.ts
 ```
 Expected: PASS (3 tests)
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add hooks/useRealtimeSession.ts __tests__/hooks/useRealtimeSession.test.ts
@@ -1552,7 +1552,7 @@ git commit -m "feat: add WebRTC session hook with tool dispatch and PTT/VAD supp
 
 A floating pill fixed at the bottom-center of the screen. Shows mic button, PTT/VAD toggle, and animated status indicator.
 
-- [ ] **Step 1: Create components/VoiceControl.tsx**
+- [x] **Step 1: Create components/VoiceControl.tsx**
 
 ```typescript
 'use client'
@@ -1696,14 +1696,14 @@ export function VoiceControl({
 }
 ```
 
-- [ ] **Step 2: Verify TypeScript**
+- [x] **Step 2: Verify TypeScript**
 
 ```bash
 npx tsc --noEmit
 ```
 Expected: exits 0
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add components/VoiceControl.tsx
@@ -1719,7 +1719,7 @@ git commit -m "feat: add floating VoiceControl component with PTT/VAD toggle"
 
 Floating icon-buttons at bottom-left: save `.excalidraw`, load from file, clear canvas.
 
-- [ ] **Step 1: Create components/Toolbar.tsx**
+- [x] **Step 1: Create components/Toolbar.tsx**
 
 ```typescript
 'use client'
@@ -1807,14 +1807,14 @@ export function Toolbar({ excalidrawApi, onClear }: ToolbarProps) {
 }
 ```
 
-- [ ] **Step 2: Verify TypeScript**
+- [x] **Step 2: Verify TypeScript**
 
 ```bash
 npx tsc --noEmit
 ```
 Expected: exits 0
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add components/Toolbar.tsx
@@ -1830,7 +1830,7 @@ git commit -m "feat: add Toolbar component with save/load/clear"
 
 Wire together `DiagramCanvas`, `VoiceControl`, `Toolbar`, and `useRealtimeSession`. Persist `mode` to `localStorage`.
 
-- [ ] **Step 1: Replace app/page.tsx**
+- [x] **Step 1: Replace app/page.tsx**
 
 ```typescript
 'use client'
@@ -1901,7 +1901,7 @@ export default function Home() {
 }
 ```
 
-- [ ] **Step 2: Run dev server and smoke test**
+- [x] **Step 2: Run dev server and smoke test**
 
 ```bash
 npm run dev
@@ -1913,21 +1913,21 @@ Open http://localhost:3000. Verify:
 - Toolbar icons appear at bottom-left
 - No console errors
 
-- [ ] **Step 3: Verify TypeScript**
+- [x] **Step 3: Verify TypeScript**
 
 ```bash
 npx tsc --noEmit
 ```
 Expected: exits 0
 
-- [ ] **Step 4: Run full test suite**
+- [x] **Step 4: Run full test suite**
 
 ```bash
 npm test
 ```
 Expected: all tests pass
 
-- [ ] **Step 5: Final commit**
+- [x] **Step 5: Final commit**
 
 ```bash
 git add app/page.tsx

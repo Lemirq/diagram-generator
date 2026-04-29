@@ -1,5 +1,7 @@
 'use client'
 
+import '@excalidraw/excalidraw/index.css'
+
 import dynamic from 'next/dynamic'
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 

@@ -1,0 +1,30 @@
+╭─── Claude Code v2.1.97 ──────────────────────────────────────────────────────╮
+│                                                    │ Tips for getting        │
+│                Welcome back Vihaan!                │ started                 │
+│                                                    │ ✔ Run /init to create … │
+│                       ▐▛███▜▌                      │ ─────────────────────── │
+│                      ▝▜█████▛▘                     │ Recent activity         │
+│                        ▘▘ ▝▝                       │ No recent activity      │
+│    Opus 4.6 (1M context) · Claude Max ·            │                         │
+│    vihaan.sharma@mail.utoronto.ca's Organization   │                         │
+│             ~/Coding/diagram-generator             │                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+✻ Conversation compacted (ctrl+o for history)
+
+  ⎿  Read next.config.ts (17 lines)
+  ⎿  Referenced file 
+     docs/superpowers/plans/2026-04-29-voice-diagram-generator.md
+  ⎿  Read docs/superpowers/specs/2026-04-29-voice-excalidraw-design.md (251 
+     lines)
+  ⎿  Read .superpowers/brainstorm/93622-1777475500/content/waiting-2.html (4 
+     lines)
+  ⎿  Read .superpowers/brainstorm/93622-1777475500/content/ui-layout.html (47 
+     lines)
+  ⎿  Skills restored (superpowers:using-git-worktrees, 
+     superpowers:writing-plans, superpowers:subagent-driven-development, 
+     superpowers:brainstorming)
+  ⎿  You've hit your limit · resets 3:50pm (America/Toronto)
+     /upgrade to increase your usage limit.
+
+✻ Cogitated for 14m 56s

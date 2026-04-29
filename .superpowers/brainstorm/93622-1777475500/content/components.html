@@ -1,0 +1,85 @@
+<h2>Components & Tool API</h2>
+<p class="subtitle">Section 2 of 4 — file structure, component boundaries, and the 6 tools the AI can call</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+
+  <!-- File Structure -->
+  <div>
+    <h3 style="margin-top:0">File Structure</h3>
+    <div style="font-family: monospace; font-size: 12px; line-height: 1.9; background: #0d1117; color: #e6edf3; border-radius: 8px; padding: 20px;">
+<pre style="margin:0; color: inherit;">app/
+├── page.tsx                 ← single page
+├── layout.tsx
+└── api/
+    └── session/
+        └── route.ts         ← ephemeral token (~10 lines)
+
+components/
+├── DiagramCanvas.tsx        ← Excalidraw wrapper + API ref
+├── VoiceControl.tsx         ← mic button, PTT/VAD toggle,
+│                              status indicator
+└── Toolbar.tsx              ← save / load / clear buttons
+
+hooks/
+└── useRealtimeSession.ts    ← WebRTC setup, event routing,
+                               tool dispatch
+
+lib/
+├── tools/
+│   ├── index.ts             ← tool registry + definitions
+│   ├── create-elements.ts
+│   ├── update-elements.ts
+│   ├── delete-elements.ts
+│   ├── get-scene-summary.ts
+│   ├── clear-canvas.ts
+│   └── add-from-mermaid.ts
+├── excalidraw-helpers.ts    ← convertToExcalidrawElements
+│                              wrappers, ID registry
+└── system-prompt.ts         ← AI persona + diagram
+                               design principles</pre>
+    </div>
+  </div>
+
+  <!-- Tool API -->
+  <div>
+    <h3 style="margin-top:0">Tools (AI can call these)</h3>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+
+      <div style="background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.3); border-radius: 8px; padding: 12px 14px;">
+        <div style="font-family: monospace; font-size: 12px; color: #79c0ff; font-weight: bold;">create_elements(elements[])</div>
+        <p style="margin: 6px 0 0; font-size: 12px; color: #8b949e;">Add new shapes. Takes simplified skeletons (type, x, y, width, height, label, style). Uses <code>convertToExcalidrawElements</code> internally. Assigns semantic IDs (e.g. <code>"auth_service"</code>).</p>
+      </div>
+
+      <div style="background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.3); border-radius: 8px; padding: 12px 14px;">
+        <div style="font-family: monospace; font-size: 12px; color: #79c0ff; font-weight: bold;">update_elements(updates[])</div>
+        <p style="margin: 6px 0 0; font-size: 12px; color: #8b949e;">Modify existing elements by semantic ID — move, resize, relabel, restyle, rebind arrows. Merges changes onto current scene.</p>
+      </div>
+
+      <div style="background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.3); border-radius: 8px; padding: 12px 14px;">
+        <div style="font-family: monospace; font-size: 12px; color: #79c0ff; font-weight: bold;">delete_elements(ids[])</div>
+        <p style="margin: 6px 0 0; font-size: 12px; color: #8b949e;">Remove elements by semantic ID. Also cleans up any arrows bound to them.</p>
+      </div>
+
+      <div style="background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.3); border-radius: 8px; padding: 12px 14px;">
+        <div style="font-family: monospace; font-size: 12px; color: #3fb950; font-weight: bold;">get_scene_summary()</div>
+        <p style="margin: 6px 0 0; font-size: 12px; color: #8b949e;">Returns a concise text description of all current elements and their connections — keeps AI context fresh without dumping verbose JSON.</p>
+      </div>
+
+      <div style="background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.3); border-radius: 8px; padding: 12px 14px;">
+        <div style="font-family: monospace; font-size: 12px; color: #3fb950; font-weight: bold;">add_from_mermaid(syntax)</div>
+        <p style="margin: 6px 0 0; font-size: 12px; color: #8b949e;">Parses mermaid syntax → Excalidraw elements using <code>parseMermaidToExcalidraw</code>. Great for bootstrapping a diagram quickly from structure.</p>
+      </div>
+
+      <div style="background: rgba(248,81,73,0.08); border: 1px solid rgba(248,81,73,0.3); border-radius: 8px; padding: 12px 14px;">
+        <div style="font-family: monospace; font-size: 12px; color: #f85149; font-weight: bold;">clear_canvas()</div>
+        <p style="margin: 6px 0 0; font-size: 12px; color: #8b949e;">Resets the scene to empty and clears the element ID registry.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div style="background: rgba(187,128,9,0.08); border: 1px solid rgba(187,128,9,0.3); border-radius: 8px; padding: 14px 16px; margin-top: 4px;">
+  <div class="label" style="color: #e3b341;">Semantic ID Registry (key insight from research)</div>
+  <p style="margin: 8px 0 0; font-size: 13px; color: #8b949e;">The AI assigns human-readable IDs like <code>"user_client"</code>, <code>"auth_service"</code>, <code>"jwt_arrow"</code>. A client-side Map tracks <code>semanticId → excalidrawId</code>. This lets the AI say "update the auth_service box" across multiple turns without needing to know internal UUIDs.</p>
+</div>

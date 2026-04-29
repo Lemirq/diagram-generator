@@ -24,3 +24,11 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Fix for Excalidraw icons blowing up due to Tailwind CSS */
+.excalidraw svg {
+  display: inline-block;
+  width: initial;
+  height: initial;
+  max-width: none;
+}

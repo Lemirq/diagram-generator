@@ -1,0 +1,46 @@
+<h2>UI Layout</h2>
+<p class="subtitle">Section 3 of 4 — pick the layout that feels right. Canvas is always the hero.</p>
+
+<div class="options">
+
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Floating Controls (minimal)</h3>
+      <div style="background:#0d1117; border-radius:8px; padding:12px; margin:10px 0; font-size:11px; font-family:monospace; line-height:1.6; color:#8b949e;">
+        <div style="background:#161b22; border-radius:6px; padding:8px; margin-bottom:8px; color:#e6edf3; font-size:10px; text-align:center;">┌─────────────────── Excalidraw Canvas (100%) ───────────────────┐<br>│                                                                 │<br>│                                                                 │<br>│                         (full viewport)                         │<br>│                                                                 │<br>│      ╔══════════════════════════╗                               │<br>│      ║  🎤  [●]  PTT  |  VAD   ║  ← floating bottom-center    │<br>│      ╚══════════════════════════╝                               │<br>│  [💾 Save] [📂 Load]  ← floating bottom-left corner            │<br>└─────────────────────────────────────────────────────────────────┘</div>
+        <p style="margin:4px 0 0; color:#8b949e; font-size:12px;">Canvas takes 100% of viewport. Voice controls float over the canvas as a small pill/bar. Save/load are tiny corner buttons. Everything disappears when not in use.</p>
+      </div>
+      <div class="pros-cons" style="font-size:12px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Maximum canvas space</li><li>Distraction-free</li><li>Magic feel</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Controls can obscure diagram</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Top Bar + Canvas</h3>
+      <div style="background:#0d1117; border-radius:8px; padding:12px; margin:10px 0; font-size:11px; font-family:monospace; line-height:1.6; color:#8b949e;">
+        <div style="background:#161b22; border-radius:6px; padding:8px; margin-bottom:8px; color:#e6edf3; font-size:10px; text-align:center;">┌─────────────────────────────────────────────────────────────────┐<br>│  🎙 Voice Diagram   [●LIVE]  PTT ◉ VAD  [Save] [Load] [Clear]  │<br>│─────────────────────────────────────────────────────────────────│<br>│                                                                 │<br>│                   Excalidraw Canvas (~95vh)                     │<br>│                                                                 │<br>│                                                                 │<br>└─────────────────────────────────────────────────────────────────┘</div>
+        <p style="margin:4px 0 0; color:#8b949e; font-size:12px;">Slim fixed header (~48px) holds all controls. Canvas gets ~95vh. Status indicator lives in the bar. Clean, nothing overlapping.</p>
+      </div>
+      <div class="pros-cons" style="font-size:12px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Controls always visible</li><li>Nothing overlaps canvas</li><li>Clear status at a glance</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Loses ~48px of canvas</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="margin-top:20px; background: rgba(88,166,255,0.06); border: 1px solid rgba(88,166,255,0.2); border-radius:8px; padding:14px 16px;">
+  <div class="label" style="color:#58a6ff;">Voice status indicator (both layouts)</div>
+  <p style="margin:8px 0 0; font-size:13px; color:#8b949e;">
+    <strong style="color:#e6edf3;">Idle</strong> — grey mic icon &nbsp;|&nbsp;
+    <strong style="color:#3fb950;">Listening</strong> — green pulse ring &nbsp;|&nbsp;
+    <strong style="color:#e3b341;">Processing</strong> — amber spinner &nbsp;|&nbsp;
+    <strong style="color:#79c0ff;">Speaking</strong> — blue wave animation
+  </p>
+</div>

@@ -28,6 +28,8 @@ export async function updateElements(
       ...(changes.style?.roughness !== undefined && { roughness: changes.style.roughness }),
       ...(changes.style?.strokeStyle && { strokeStyle: changes.style.strokeStyle }),
       ...(changes.style?.strokeWidth && { strokeWidth: changes.style.strokeWidth }),
+      ...(changes.style?.opacity !== undefined && { opacity: changes.style.opacity }),
+      ...(changes.style?.fillStyle && { fillStyle: changes.style.fillStyle }),
     }
   })
 

@@ -1,5 +1,6 @@
+import type { ExcalidrawTextElement } from '@excalidraw/excalidraw/element/types'
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
-import { getSemanticId } from '@/lib/excalidraw-helpers'
+import { getSemanticId, getArrowSemanticBindings } from '@/lib/excalidraw-helpers'
 
 export async function getSceneSummary(
   _args: Record<string, never>,
@@ -13,14 +14,19 @@ export async function getSceneSummary(
 
   const lines = elements.map(el => {
     const semanticId = getSemanticId(el.id) ?? el.id
-    const label = (el as any).text ?? (el as any).label?.text ?? ''
+    const label = el.type === 'text' ? (el as ExcalidrawTextElement).text : ''
     const pos = `(${Math.round(el.x)}, ${Math.round(el.y)})`
     const labelPart = label ? ` "${label}"` : ''
 
     if (el.type === 'arrow') {
-      const arrow = el as any
-      const start = arrow.startBinding ? getSemanticId(arrow.startBinding.elementId) ?? arrow.startBinding.elementId : '?'
-      const end = arrow.endBinding ? getSemanticId(arrow.endBinding.elementId) ?? arrow.endBinding.elementId : '?'
+      const arrow = el
+      const semantic = getArrowSemanticBindings(el)
+      const start = arrow.startBinding
+        ? getSemanticId(arrow.startBinding.elementId) ?? arrow.startBinding.elementId
+        : semantic.start ?? '?'
+      const end = arrow.endBinding
+        ? getSemanticId(arrow.endBinding.elementId) ?? arrow.endBinding.elementId
+        : semantic.end ?? '?'
       return `- ${semanticId} [arrow]${labelPart} ${start} → ${end}`
     }
 
