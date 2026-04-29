@@ -14,6 +14,7 @@ import {
   unregisterElements,
   clearRegistry,
   isRegistered,
+  getSemanticId,
   buildSceneElements,
 } from '../../lib/excalidraw-helpers'
 
@@ -54,6 +55,12 @@ describe('ID Registry', () => {
     registerElement('svc', 'uuid-1')
     expect(isRegistered('svc')).toBe(true)
     expect(isRegistered('other')).toBe(false)
+  })
+
+  it('reverse-looks up a semantic ID from an excalidraw UUID', () => {
+    registerElement('auth_service', 'uuid-xyz')
+    expect(getSemanticId('uuid-xyz')).toBe('auth_service')
+    expect(getSemanticId('no-such-id')).toBeUndefined()
   })
 })
 
