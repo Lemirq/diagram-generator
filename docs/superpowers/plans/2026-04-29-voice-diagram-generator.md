@@ -818,7 +818,7 @@ Expected: FAIL — multiple "Cannot find module" errors
 
 Create `lib/tools/create-elements.ts`:
 ```typescript
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { buildSceneElements, type ElementSkeleton } from '@/lib/excalidraw-helpers'
 
 export async function createElements(
@@ -838,7 +838,7 @@ export async function createElements(
 
 Create `lib/tools/update-elements.ts`:
 ```typescript
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { resolveId, isRegistered, getAllSemanticIds, type ElementSkeleton } from '@/lib/excalidraw-helpers'
 
 export async function updateElements(
@@ -881,7 +881,7 @@ export async function updateElements(
 
 Create `lib/tools/delete-elements.ts`:
 ```typescript
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { resolveId, isRegistered, getAllSemanticIds, unregisterElements } from '@/lib/excalidraw-helpers'
 
 export async function deleteElements(
@@ -921,7 +921,7 @@ export async function deleteElements(
 
 Create `lib/tools/get-scene-summary.ts`:
 ```typescript
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { getSemanticId } from '@/lib/excalidraw-helpers'
 
 export async function getSceneSummary(
@@ -958,7 +958,7 @@ export async function getSceneSummary(
 
 Create `lib/tools/clear-canvas.ts`:
 ```typescript
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { clearRegistry } from '@/lib/excalidraw-helpers'
 
 export async function clearCanvas(
@@ -975,7 +975,7 @@ export async function clearCanvas(
 
 Create `lib/tools/add-from-mermaid.ts`:
 ```typescript
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { parseMermaidToExcalidraw } from '@excalidraw/mermaid-to-excalidraw'
 import { convertToExcalidrawElements } from '@excalidraw/excalidraw'
 
@@ -995,7 +995,7 @@ export async function addFromMermaid(
 
 Create `lib/tools/index.ts`:
 ```typescript
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { createElements } from './create-elements'
 import { updateElements } from './update-elements'
 import { deleteElements } from './delete-elements'
@@ -1177,7 +1177,7 @@ This component wraps `@excalidraw/excalidraw` with dynamic import (no SSR) and c
 'use client'
 
 import dynamic from 'next/dynamic'
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 
 const Excalidraw = dynamic(
   () => import('@excalidraw/excalidraw').then(mod => mod.Excalidraw),
@@ -1335,7 +1335,7 @@ Create `hooks/useRealtimeSession.ts`:
 'use client'
 
 import { useCallback, useRef, useState } from 'react'
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { executeTool, TOOL_DEFINITIONS, type ToolName } from '@/lib/tools/index'
 import { SYSTEM_PROMPT } from '@/lib/system-prompt'
 
@@ -1725,7 +1725,7 @@ Floating icon-buttons at bottom-left: save `.excalidraw`, load from file, clear 
 'use client'
 
 import { useRef, useCallback } from 'react'
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { clearRegistry } from '@/lib/excalidraw-helpers'
 
 interface ToolbarProps {
@@ -1836,7 +1836,7 @@ Wire together `DiagramCanvas`, `VoiceControl`, `Toolbar`, and `useRealtimeSessio
 'use client'
 
 import { useRef, useState, useCallback, useEffect } from 'react'
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { DiagramCanvas } from '@/components/DiagramCanvas'
 import { VoiceControl } from '@/components/VoiceControl'
 import { Toolbar } from '@/components/Toolbar'

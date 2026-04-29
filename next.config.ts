@@ -3,7 +3,12 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
   webpack: (config) => {
     // Prevent canvas from breaking server-side builds
-    config.externals = [...(config.externals || []), { canvas: 'canvas' }]
+    const existing = Array.isArray(config.externals)
+      ? config.externals
+      : config.externals
+      ? [config.externals]
+      : []
+    config.externals = [...existing, { canvas: 'canvas' }]
     return config
   },
 }
