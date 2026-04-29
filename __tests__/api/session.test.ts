@@ -45,4 +45,34 @@ describe('POST /api/session', () => {
     const data = await response.json()
     expect(data).toHaveProperty('error')
   })
+
+  it('returns 500 when OPENAI_API_KEY is not set', async () => {
+    delete process.env.OPENAI_API_KEY
+    const { POST } = await import('../../app/api/session/route')
+    const response = await POST()
+    expect(response.status).toBe(500)
+    const data = await response.json()
+    expect(data).toHaveProperty('error')
+  })
+
+  it('returns 502 when OpenAI response is missing client_secret', async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({}),
+    } as Response)
+    const { POST } = await import('../../app/api/session/route')
+    const response = await POST()
+    expect(response.status).toBe(502)
+    const data = await response.json()
+    expect(data).toHaveProperty('error')
+  })
+
+  it('returns 503 when fetch throws (network error)', async () => {
+    global.fetch = vi.fn().mockRejectedValue(new Error('DNS failure'))
+    const { POST } = await import('../../app/api/session/route')
+    const response = await POST()
+    expect(response.status).toBe(503)
+    const data = await response.json()
+    expect(data).toHaveProperty('error')
+  })
 })
