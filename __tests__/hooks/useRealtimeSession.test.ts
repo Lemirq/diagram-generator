@@ -62,19 +62,21 @@ describe('useRealtimeSession', () => {
       .mockResolvedValueOnce({ text: async () => 'v=0\r\n' } as Response)
   })
 
+  const getAudioStream = async () => mockStream as any as MediaStream
+
   it('starts with idle status', () => {
-    const { result } = renderHook(() => useRealtimeSession({ excalidrawApiRef: mockApiRef, mode: 'ptt' }))
+    const { result } = renderHook(() => useRealtimeSession({ excalidrawApiRef: mockApiRef, mode: 'ptt', getAudioStream }))
     expect(result.current.status).toBe('idle')
   })
 
   it('transitions to connecting when connect() is called', async () => {
-    const { result } = renderHook(() => useRealtimeSession({ excalidrawApiRef: mockApiRef, mode: 'ptt' }))
+    const { result } = renderHook(() => useRealtimeSession({ excalidrawApiRef: mockApiRef, mode: 'ptt', getAudioStream }))
     act(() => { result.current.connect() })
     expect(result.current.status).toBe('connecting')
   })
 
   it('exposes startListening and stopListening for PTT', () => {
-    const { result } = renderHook(() => useRealtimeSession({ excalidrawApiRef: mockApiRef, mode: 'ptt' }))
+    const { result } = renderHook(() => useRealtimeSession({ excalidrawApiRef: mockApiRef, mode: 'ptt', getAudioStream }))
     expect(typeof result.current.startListening).toBe('function')
     expect(typeof result.current.stopListening).toBe('function')
   })

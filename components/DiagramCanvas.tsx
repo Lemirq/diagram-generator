@@ -23,7 +23,7 @@ interface DiagramCanvasProps {
 
 export function DiagramCanvas({ onApiReady }: DiagramCanvasProps) {
   return (
-    <div className="w-screen h-screen">
+    <div className="w-full h-full">
       <Excalidraw
         excalidrawAPI={onApiReady}
         theme="light"
